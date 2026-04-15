@@ -1,0 +1,266 @@
+=======================================
+forester-notes.org/trees/tfmt-000D.tree
+=======================================
+
+\title{Implicit vs. explicit hierarchy in document markup languages}
+\date{2022-12-29T13:59:02+01:00}
+\author{jonmsterling}
+\import{base-macros}
+
+\p{Many document markup languages, including LaTeX and HTML, use sectioning commands that evince an \em{implicit} hierarchical structure: for instance, consider the following HTML code:}
+
+\pre{\startverb
+<h1>Foo</h1>
+<h2>Bar</h2>
+<h3>Baz</h3>
+<h3>Qux</h4>
+<h1>Boo</h1>
+\stopverb}
+
+\p{The above corresponds to the tree \code{\startverb[Foo > [Bar > [Baz, Qux]], Boo]\stopverb}. On the other hand, it is also possible to consider a model in which the hierarchy is made explicit through the syntactical tree structure of the markup language. This style is also supported (but not forced) in HTML:}
+
+\pre{\startverb
+<section>
+  <h1>Foo</h1>
+  <section>
+    <h2>Bar</h2>
+    <section>
+      <h3>Baz</h3>
+    </section>
+    <section>
+      <h3>Qux</h3>
+    </section>
+  </section>
+</section>
+
+<section>
+  <h1>Boo</h1>
+</section>
+\stopverb}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (import_statement
+      (import_keyword)
+      (text_argument
+        (text))))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (verbatim)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (verbatim))
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (paren_group
+        (text)
+        (whitespace)
+        (text)
+        (whitespace)
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (verbatim))))

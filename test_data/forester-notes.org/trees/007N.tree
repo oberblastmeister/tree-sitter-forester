@@ -1,0 +1,11 @@
+\import{0052}
+
+\title{The \Forester markup language}
+\author{jonmsterling}
+\date{2023-08-16}
+
+\p{A \tree in \Forester is a single file written in a markup language designed specifically for scientific writing [with bottom-up hierarchy via transclusion](007L). A \tree has two components: the [frontmatter](007P) and the [mainmatter](007O).}
+
+\transclude{007P}
+\transclude{007O}
+\transclude{007Q}

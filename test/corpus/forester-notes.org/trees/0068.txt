@@ -1,0 +1,120 @@
+==================================
+forester-notes.org/trees/0068.tree
+==================================
+
+\title{A configured transclusion}
+\parent{0067}
+\taxon{Example}
+\author{jonmsterling}
+\date{2023-07-20}
+
+\p{The following code produces an unnumbered transclusion that nonetheless appears in the table of context, with an overridden title.}
+
+\pre{\startverb
+\scope{
+  \put\transclude/title{A short title in context}
+  \put\transclude/numbered{false}
+  \transclude{0068}
+}
+\stopverb}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (verbatim))))

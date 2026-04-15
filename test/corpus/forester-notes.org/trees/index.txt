@@ -1,0 +1,238 @@
+===================================
+forester-notes.org/trees/index.tree
+===================================
+
+\title{Forester}
+
+\p{\em{Forester} is a tool for authoring, exploring, and sharing scientific and mathematical hypertexts. It is your lab notebook, your journal, your blackboard, and the home of your lecture notes.}
+
+\p{Forester is maintained by [[jonmsterling]] and [[kentookura]].}
+
+\ul{
+  \li{[Project information](0065)}
+  \li{[Forester devlog](VNQA)}
+  \li{[Forester blog](30FM)}
+  \li{[Presentations](5CDY)}
+  \li{[Release notes](005P)}
+}
+
+\syndicate-query-as-json-blob{forester-notes.org}{
+  \datalog{
+    ?X -: {\rel/in-host ?X '{www.forester-notes.org}}
+  }
+}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (square_group
+          (text)))
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (square_group
+          (text)))
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (whitespace)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (square_group
+          (text)
+          (whitespace)
+          (text))
+        (paren_group
+          (text)))
+      (whitespace)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (square_group
+          (text)
+          (whitespace)
+          (text))
+        (paren_group
+          (text)))
+      (whitespace)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (square_group
+          (text)
+          (whitespace)
+          (text))
+        (paren_group
+          (text)))
+      (whitespace)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (square_group
+          (text))
+        (paren_group
+          (text)))
+      (whitespace)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (square_group
+          (text)
+          (whitespace)
+          (text))
+        (paren_group
+          (text)))
+      (whitespace)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (head_node_or_import
+    (brace_group
+      (whitespace)
+      (whitespace)
+      (datalog
+        (datalog_keyword)
+        (whitespace)
+        (whitespace)
+        (dx_sequent_node
+          (dx_variable)
+          (whitespace)
+          (dx_entailed)
+          (whitespace)
+          (datalog_premise
+            (dx_prop
+              (dx_rel
+                (command_path
+                  (path_head)
+                  (path_segment)))
+              (whitespace)
+              (dx_term
+                (dx_term_node
+                  (dx_variable)))
+              (whitespace)
+              (dx_term
+                (dx_term_node
+                  (tick)
+                  (argument
+                    (brace_group
+                      (text)))))))
+          (whitespace)
+          (whitespace)))
+      (whitespace))))

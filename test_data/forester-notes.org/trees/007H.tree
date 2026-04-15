@@ -1,0 +1,26 @@
+\import{0052}
+\title{Creating a new \tree using \code{forester new}}
+\author{jonmsterling}
+\date{2023-08-15}
+\date{2024-04-25}
+
+\p{Creating a new \tree in your \forest is as simple as adding a \code{.tree} file to the \code{trees} folder. Because it is hard to manually choose the [next incremental tree address](0073), \Forester provides a command to do this automatically:}
+
+\pre{forester new forest.toml --dest=trees}
+
+\p{In return, \Forester should output the location of the new tree, e.g. \code{trees/0002.tree}. If we look at the contents of this new file, we will see that it is empty except for metadata assigning a date to the tree:}
+
+\pre{\startverb\date{2023-08-15}\stopverb}
+
+\p{You may prefer to use \em{randomised} addresses over sequential addresses; this can be particularly useful if multiple people are contributing to a \forest. In that case, pass the \code{--random} option to \code{forester new}.}
+
+\p{\strong{Most \trees should have a \code{\startverb\date\stopverb} annotation;} this date is meant to be the date of the \tree's creation; you can have more than one date, if you like to keep track of when a tree has been updated. You should proceed by adding further metadata: the title and the [author](tfmt-000S); for the latter, you will use the address of your [personal biographical tree](007K).}
+
+\pre{\startverb
+\title{My first tree}
+\author{jonmsterling}
+\stopverb}
+
+\p{\Tree titles should be given in lower case (except for proper names, etc.); these titles will be \em{rendered} by \Forester in sentence case. A \tree can have as many \code{\startverb\author\stopverb} declarations as it has [authors](tfmt-000S); these will be rendered in their order of appearance.}
+
+\p{Now you can begin to populate the tree with its content, written in the [\Forester markup language](007N). [Think carefully about keeping each tree relatively independent and atomic](tfmt-0007).}

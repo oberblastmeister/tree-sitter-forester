@@ -1,0 +1,244 @@
+==================================
+forester-notes.org/trees/0067.tree
+==================================
+
+\title{Flexible transclusion options}
+\parent{005V}
+\taxon{Feature}
+\author{jonmsterling}
+\date{2023-07-20}
+
+\p{This release replaces the old \code{\startverb\transclude*\stopverb}, \code{\startverb\transclude@\stopverb} commands with a more flexible transclusion configuration mechanism using the support for fluid binding introduced in [Forester 2.1](005O). A basic transclusion with the default options is done in the same way as before:}
+
+\pre{\startverb\transclude{0005}\stopverb}
+
+\p{The behavior of transclusion is, however, configurable by several globally allocated fluid bindings as depicted in the [table below](0069).}
+
+\transclude{0069}
+
+\transclude{0068}
+
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (verbatim))
+      (text)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (verbatim))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text))
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (verbatim)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text))
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace))

@@ -1,0 +1,300 @@
+\title{Forester 5.0}
+\date{2024-10-20}
+\author{jonmsterling}
+\author{kentookura}
+\import{base-macros}
+\taxon{Release}
+
+\p{This is a major release of Forester that includes many changes under the hood, as well as breaking changes that will require manual adjustments to existing forests. We are sorry for the frustration that these changes may cause to existing users, but we strongly believe that this is necessary for Forester to reach its potential as a tool that enhances rather than replaces the World Wide Web; we also strongly believe that these changes will make Forester more useful for existing users as well as the next thousand users.}
+
+\p{Our thanks to [[owenlynch]], [davidad](https://davidad.org/), and [Anil Madhavapeddy](anilmadhavapeddy) for conversations leading to the design of this release. We are grateful to [ARIA’s Safeguarded AI](https://www.aria.org.uk/opportunity-spaces/mathematics-for-safe-ai/safeguarded-ai/) initiative for helping us get to 5.0.}
+
+\p{Many of the changes included here are meant to support the future of Forester as an authoring tool for a new kind of \em{Internet of Science} that will enable the federation of many different forests by extending existing protocols with new hypermedia controls for content transclusion applicable to scientific authoring.}
+
+\subtree[0126]{
+ \title{Tl;dr: migration guide}
+ \p{To migrate your forest to [[011P]], do the following:}
+ \ol{
+  \li{Update your configuration file (\ref{0125}).}
+  \li{Take into account changes to the source language (\ref{OYOT}).}
+  \li{Any \code\verb<<|\author<< or \code\verb<<|\contributor<< attributions must take a tree address as their argument; when you wish to attribute a resource to a person who is not represented by a tree, you can use \code\verb<<|\author/literal{Somebody’s Name}<< or \code\verb<<|\contributor/literal{Somebody’s Name}<< (see \ref{012N}).}
+  \li{Rewrite any queries to use the new datalog engine (see \ref{013A}), as the legacy query engine has been removed.}
+  \li{Take into account the renaming of several built-in relations (see \ref{013C}).}
+  \li{View your forest locally using an HTTP server rather than directly through the file system (see \ref{VNQ8}).}
+  \li{Begin dialing back your use of custom XML stylesheets (see \ref{0127}). It is possible that support for customisation at this level will be removed in a future release; if you have innovative customisations that are very important for your use of Forester, consider discussing them on the [mailing list](mailto:~jonsterling/forester-discuss@lists.sr.ht) so that maintainers can better understand the problems you are solving.}
+ }
+}
+
+
+\subtree[0SOW]{
+  \let\lsp{[language server protocol](https://microsoft.github.io/language-server-protocol)}
+  \title{An implementation of the \lsp}
+  \p{Forester now ships with an implementation of the \lsp. See [our documentation](MZSF) for more information and configuration examples for various editors. Its status is still experimental. If you encounter crashes or other issues, please let the us know by [opening an issue](https://todo.sr.ht/~jonsterling/forester) or by writing to the [mailing list](mailto:~jonsterling/forester-discuss@lists.sr.ht)}
+}
+
+\subtree[0125]{
+ \title{Changes to \code{forest.toml} format}
+ \p{Several changes have been made to the \code{forest.toml} configuration format.}
+ \ol{
+  \li{\code{forest.root} is renamed to \code{forest.home}.}
+  \li{The \code{forest.theme} key has been removed; from now on, your theme must be located in the \code{theme} directory.}
+  \li{A new field \code{forest.foreign} has been added; this is the entry-point for the experimental forest syndication feature discussed in \ref{30FN}.}
+ }
+}
+
+\subtree[011Q]{
+ \title{Canonical URLs for tree addresses}
+
+ \p{Up until this release, Forester’s trees were addressed by short strings — which, by convention, might be of the form \code{xxx-NNNN} or \code{NNNN} or some arbitrary string like \code{sterling-2021-thesis}. In order to prepare for the future in which multiple forests can be glued together, we replace Forester’s short names with fully qualified URLs that point to the location on the World Wide Web where a given tree would be published (if you choose to publish it). By default, all local trees will be resolved against \code{http://forest.local/}, which you should change if you choose to publish your forest on the Web. In your \code{forest.toml} configuration, first set a base URL for your forest like the following:}
+
+ \pre\verb<<|
+[forest]
+url = "https://www.forester-notes.com/"
+ <<
+
+ \p{Within this forest, a tree named \code{foo} is then associated to the canonical URL \code{https://www.forester-notes.com/foo/}. Forester’s renderer will produce the correct directory structure so that if you were to upload the contents of the \code{output} directory to \code{https://www.forester-notes.com/}, a link to \code{https://www.forester-notes.com/foo/} would bring you to the \code{foo} tree.}
+
+ \p{Hyperlinks in Forester source code to trees within your own forest will automatically expand the short name \code{foo} to the canonical URL \code{https://www.forester-notes.com/foo/}. Canonical URLs are used as vertices in the [graph](013A).}
+
+ \subtree[011R]{
+  \title{What do we mean by “URL”?}
+  \p{Today, “URLs” are a mostly implementation-defined concept that can only be understood by looking at the source code of major web browsers; in the future, this may congeal into an actual standard but today is not that day (nor is tomorrow, if the state of the [\code{whatwg/url} “living” [non-]standard](https://url.spec.whatwg.org/) is any indication). It is best to think of Forester’s approach to URLs as provisional and subject to evolution as the Web continues to mature.}
+ }
+}
+
+\subtree[OYOT]{
+ \title{Simplifications to the source language}
+
+ \subtree[OYOU]{
+  \title{Removal of imports within subtrees}
+
+  \p{It is no longer permitted to have an \code\verb<<|\import<< declaration within a subtree: these can occur only at the top level of a file and therefore have file-level scope.}
+ }
+
+ \subtree[011T]{
+  \title{Removing transclusion overrides}
+
+  \p{In prior versions of Forester, it was possible to override the title and the taxon of a transcluded tree using the fluid bindings \code\verb<<|\transclude/title<< and \code\verb<<|\transclude/taxon<< respectively. This feature is no longer supported in [[011P]], and existing users are encouraged to purge their use of it prior to upgrading to [[011P]].}
+
+  \p{In short, supporting this feature was greatly complicating the planned transition to a genuine hypermedia format; it could also be argued that it might have led to scenarios where an original author’s intentions are violated at the transclusion site.}
+
+  \p{Please note that transclusion options, such as \code\verb<<|\transclude/expanded<<, etc., are still supported.}
+ }
+
+ \subtree[OYOV]{
+  \title{Removal of autocapitalisation}
+  \p{Titles and taxa will no longer be autocapitalised: this feature biases Forester toward specific languages and is annoyingly complex to maintain. Therefore, you must rename all your titles and taxa to be capitalised by hand.  This can be done in VS Code using the following regexp: replace \code\verb<<|\\taxon\{([a-z])<< with \code\verb<<|\\taxon{\U$1<<, etc.}
+ }
+
+ \subtree[OYOW]{
+  \title{Changes to fallthrough behaviour for undefined identifiers}
+
+  \p{Previously, an undefined identifier like \code\verb<<|\foo<< would be emitted verbatim as text rather than raising a warning. The reasoning behind this was to smoothly support referring to existing commands in TeX-like environments (including KaTeX and embedded LaTeX). The trade-off was that authors would not receive warnings about what were in many cases typographical errors.}
+
+  \p{In Forester 5.0, the fallthrough behaviour of undefined identifiers is now restricted to code that is evaluated within a TeX-like environment (either KaTeX or embedded LaTeX). In all other cases, a warning will be emitted. This involves a trade-off, because the arguments to a macro like
+  \pre\verb<<|
+\def\my-macro[x]{#{\int_{\x}}}
+  <<
+  are evaluated first \em{outside} the math scope. Therefore, a call like \code\verb<<|\int{\alpha}<< written outside of a math scope would result in a warning. The recommended solution to this problem is to use a \em{lazy} argument, which will be evaluated in CBN. Here is an updated version of the macro that works uses a lazy argument:}
+
+  \pre\verb<<|
+\def\my-macro[~x]{#{\int_{\x{}}}}
+  <<
+
+  \p{The design is admittedly imperfect, but I believe this is an improvement as it allows us to catch more typos. I expect that the handling of undefined identifier fallthrough will continue to evolve.}
+ }
+ 
+
+}
+
+\subtree[012N]{
+ \title{Changes to attribution links}
+
+ \p{In prior versions, the \code\verb<<|\author<< and \code\verb<<|\contributor<< command would detect whether its contents were the address of a tree; if so, it would create a wikilink to the tree and otherwise, the included text would appear directly. This feature was convenient for smoothly handling the case that an author of a given resource is not represented in the forest by a biographical tree; the downside is that it makes the assumption that at compiletime we shall know the entire contents of the forest (and, thus, whether a given address shall be bound to a tree).}
+
+ \p{To simplify the handling of author links and make it compatible with the open-world future of Forester, the behaviour is changed as follows:}
+
+ \ol{
+  \li{The argument to \code\verb<<|\author<< and \code\verb<<|\author<< \em{must} be a (possibly relative) [Forester URL](011Q). Thus, on my own forest, it would be OK to have either \code\verb<<|\author{jeanbénabou}<< or \code\verb<<|\author{https://www.jonmsterling.com/jeanbénabou}<< but it would not be OK to have \code\verb<<|\author{Jean Bénabou}<<.}
+  \li{To make an unlinked attribution containing, use \code\verb<<|\author/literal{Jean Bénabou}<<.}
+ }
+}
+
+\subtree[013A]{
+ \title{New datalog-based query engine}
+
+ \p{As the query engine has evolved, it has become a bit unwieldy and misshapen. In order to prevent further churn and facilitate the long-term development and use of Forester, we are replacing the query engine and graph analysis with a more general tool: \em{datalog}. With this change comes the ability to introduce arbitrary relations of any arity; this is a powerful and dangerous tool, so use it wisely.}
+
+ \subtree[013B]{
+  \title{On performance trade-offs}
+  \p{Switching to datalog makes forests that make heavy use of queries a bit slower to render. We considered this trade-off carefully, but believe that for the long-term health of Forester, this is acceptable. In the near future, Forester will render trees on demand rather than all at once (except when you are preparing a static archive for upload/deployment); in this mode of use, Forester will be faster than ever.}
+ }
+
+ \subtree[013C]{
+  \title{Renamed built-in relations}
+  \p{Forester’s built-in binary relations have been accessible via macros like \code\verb<<|\rel/authors<<, etc. In this release, these relations are being renamed to make them more pleasant and consistent to use with datalog.}
+
+  \let\item[old][new]{
+   \<html:tr>{
+    \<html:td>{\code{\verb<<|\<<\old}}
+    \<html:td>{\code{\verb<<|\<<\new}}
+   }
+  }
+  \<html:table>{
+   \<html:tr>{
+    \<html:th>{Old name}
+    \<html:th>{New name}
+   }
+   \item{rel/tags}{rel/has-tag}
+   \item{rel/taxa}{rel/has-taxon}
+   \item{rel/authors}{rel/has-author}
+   \item{rel/contributors}{rel/has-direct-contributor}
+   \item{rel/transclusion}{rel/transcludes}
+   \item{rel/links}{rel/links-to}
+  }
+ }
+
+ \subtree[013D]{
+  \title{New built-in relations}
+
+  \let\rel-name[x]{\verb<<|\<<\x}
+  \p{A few new built-in relations have been added.}
+
+  \ul{
+   \li{\code{\rel-name{rel/is-node} ?X} is a unary relation that holds for \em{any} tree address \code{?X}. This is needed when specifying reflexive binary relations: the clause \code{R ?X ?X -:} is not allowed by datalog, so one must use \code\verb<<|R ?X ?X -: {\rel/is-node X}<<.}
+   \li{\code{\rel-name{rel/transcludes/transitive-closure}} is the transitive closure of \code{\rel-name{rel/transcludes}}.}
+   \li{\code{\rel-name{rel/transcludes/reflexive-transitive-closure}} is the \em{reflexive} transitive closure of \code{\rel-name{rel/transcludes}}.}
+   \li{\code{\rel-name{rel/is-reference} ?X} holds when \code{?X} is designated as a reference/bibliographical tree. Currently, the built-in rules of the database deduce \code{\rel-name{rel/is-reference} ?X} for any tree \code{?X} with taxon \code{Reference}. The purpose of abstracting from the taxon is to enable non-English users of Forester to benefit from the computation of bibliographies.}
+   \li{Similarly, \code{\rel-name{rel/is-person} ?X} holds when \code{?X} is designated as a personal/biographical tree. Currently, the built-in rules of the database deduce \code{\rel-name{rel/is-reference} ?X} for any tree \code{?X} with taxon \code{Person}.}
+   \li{\code{\rel-name{rel/in-bundle-closure} ?X ?Y} is the reflexive transitive closure of the union of the transclusion relation with the relation of \code{?X} requiring the asset \code{?Y}. The purpose of this relation is to easily bundle up fragments of a forest (see \ref{30FN}).}
+  }
+
+  \p{All of these built-in relations can be defined in Forester’s dialect of datalog; they are predefined for convenience, and because they are used in the computation of backmatter.}
+ }
+
+ \subtree[013E]{
+  \taxon{Example}
+  \title{An example datalog query}
+
+  \p{In order to illustrate the use of the datalog engine, I will show how to construct a query that will find all the reference trees written by \code{jonmsterling} that are tagged either \code{accepted} or \code{refereed}. The first thing we must do is define the smallest relation containing all trees tagged \code{accepted} or \code{refereed}; this is done by adding clauses to the database as follows.}
+
+  \p{First we define the name of a relation. In the current release, relations are global strings and there is no facility to generate a “fresh” one; that may change in the future.}
+  \pre\verb<<|
+\let\rel/accepted-or-refereed{jonmsterling.query.bibliography.accepted-or-refereed}
+  <<
+
+  \p{Next, we add two defining clauses for our relation. In what follows, \code\verb<<|\datalog<< simply delimits content that should be parsed as a datalog expression, and \code\verb<<|\execute<< instructs Forester to execute the datalog expression.}
+
+  \pre\verb<<|
+\execute\datalog{
+ \rel/accepted-or-refereed ?X -: {\rel/has-tag ?X '{refereed}}
+}
+
+\execute\datalog{
+ \rel/accepted-or-refereed ?X -: {\rel/has-tag ?X '{accepted}}
+}
+  <<
+
+  \p{The left-hand side of the reversed turnstile \code{-:} is a proposition representing the \em{goal}; the right hand side is given by propositions representing the premises, each surrounded in braces and separated by whitespace. Metavariables are written with a question mark sigil. Literal content is embedded into a datalog proposition by surrounding it in \code{'{...}}; we will see that literal content is one kind of vertex in the graph database.}
+
+  \p{Now that we have actually defined the relation that we will use, we can run a query:}
+
+  \pre\verb<<|
+\query\datalog{
+ ?X -:
+   {\rel/has-author ?X @{jonmsterling}}
+   {\rel/is-reference ?X}
+   {\rel/accepted-or-refereed ?X}
+ }
+  <<
+
+  \p{The structure of a query identifies the metavariable being solved behind the turnstile, and then lists the clauses that must hold. Whereas a content vertex is addressed via \code{'{...}}, a [URL vertex](011Q) is addressed using \code{@{...}}.}
+ }
+}
+
+\subtree[30FO]{
+ \title{Atom syndication support}
+ \p{It is now possible to syndicate a given tree as an Atom feed; for example, if you have a tree for your blog and its subtrees/transclusions are your blog posts, you can include the following code to generate an Atom feed for this blog:}
+ \pre\verb<<|
+\syndicate-current-tree-as-atom-feed
+ <<
+
+ \p{If your blog is located at \code{https://www.my-great-forest.net/my-blog/}, then there will be an atom feed placed at \code{https://www.my-great-forest.net/my-blog/atom.xml}.}
+
+ \p{This feature is experimental and has some limitations.}
+}
+
+\subtree[30FN]{
+ \title{Publishing and implanting forests}
+
+ \p{Forester now includes an experimental feature to “publish” a portion of your forest to a JSON blob that can be read by Forester and implanted into another forest. For example, if you include the following code in a tree within your forest, then a file will be emitted at \code{output/my-forest.json} containing the compiled content of your entire forest, together with all the assets:}
+
+ \pre\verb<<|
+\syndicate-query-as-json-blob{my-forest}{
+ \datalog{
+  ?X -: {\rel/in-host ?X '{www.my-great-forest.net}}
+ }
+}
+ <<
+
+ \p{Of course, more sophisticated queries can be used. For example, you can emit all the items tagged \code{public} together as follows:}
+
+ \pre\verb<<|
+\syndicate-query-as-json-blob{my-public-forest}{
+ \datalog{
+   ?X -: {\rel/has-tag ?Z '{public}}
+ }
+}
+ <<
+
+ \p{To implant the resulting JSON file into another forest, simply copy over the file and add the following line to your configuration file:}
+
+ \pre\verb<<|
+[forest]
+foreign = [{ path = "my-public-forest.json" }]
+ <<
+
+ \p{By default, implanted trees will be rendered to your output folder underneath a \code{foreign/} directory; if you wish to instead that links to implanted trees be routed directly to their canonical URLs (which will likely be the case if you implant a public forest), then you may configure that as follows:}
+ \pre\verb<<|
+[forest]
+foreign = [{ path = "my-public-forest.json", route_locally = false }]
+  <<
+
+ \p{\mark{This feature is highly experimental and has many limitations; it \em{will} change in breaking ways in the near future.} Although we are very interested to learn about the limitations of this feature, we will be taking a hands-off approach to support until the feature has taken a more stable form.}
+}
+
+\subtree[VNQ8]{
+ \title{Changes to how forests are viewed locally and deployed}
+
+ \p{In the past, Forester’s XML output used relative URLs for all links. This was tractable because the output had no directory structure, but this is increasingly becoming problematic—for example, [foreign trees](30FN) are going to be rendered to a subdirectory, but this breaks all the relative URLs. I have come to the conclusion that the only way forward is to use absolute URLs for everything, but this assumes that the output is being served from the root directory of some host. As a result, users \em{must} fire up an HTTP server in order to view their forest locally. With this release we will (TODO) include a built-in HTTP server, but early adopters can simply run \code{python3 -m http.server 8000} from the \code{output} directory and open \code{localhost:8000} in their browser.}
+
+ \p{Some users may wish to deploy their forest somewhere other than the root directory of a given (sub)domain. To achieve this and have all your links work correctly, enter the following configuration:}
+
+ \pre\verb<<|
+[forest]
+url = "https://www.my-great-website.net/my-subfolder/"
+ <<
+}
+
+\subtree[P9BN]{
+ \title{Changes to handling of assets}
+
+ \p{Assets in compiled forests are content-addressed by their hash; a new primitive \code\verb<<|\route-asset<< is provided for generating the correct URL of an asset that is stored in a designated \code{assets} directory. For example, to embed an image that is stored in \code{assets/images/my-great-illustration.jpg}, you would write the following code:}
+ 
+ \pre\verb<<|
+\xmlns:html{http://www.w3.org/1999/xhtml}
+\<html:img>[src]{\route-asset{assets/images/my-great-illustration.jpg}}{}
+ <<
+}
+
+\subtree[0127]{
+ \title{The future of Forester’s XML format}
+ \p{Forester currently emits archival-quality output in a custom XML format that is then interpreted using an XSLT stylesheet (as part of the [“theme”](https://git.sr.ht/~jonsterling/forester-base-theme)). This format has served us well, enabling users to customise the presentation of their forests to a great degree. An added benefit of the XML format is to be able to easily convert a tree to LaTeX using another stylesheet.}
+
+ \p{However, the constantly changing XML format has been an equally frustrating source of churn for users of Forester, and I have for some time now been warning users who customise their theme that these customisations are technically possible but \em{not} supported (i.e. we make no promise not to break them).}
+
+ \p{The time is coming when Forester’s interaction model and output format will be changed \em{drastically}; rest assured that the core principles behind Forester (including the ability to generate static archival output that can be hosted anywhere) will be retained. We aim to become a better citizen of the World Wide Web by moving toward a more standard hypermedia format.}
+
+ \p{One possiblity is to extend HTML with just the hypermedia controls and embedded microformats needed for Forester’s operation. This re-coupling of presentation and data would, paradoxically, facilitate Forester to evolve more rapidly over time while simultaneously increasing the longevity of forests that have been compiled using older versions of the tool.}
+}
+

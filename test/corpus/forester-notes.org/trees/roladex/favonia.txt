@@ -1,0 +1,96 @@
+=============================================
+forester-notes.org/trees/roladex/favonia.tree
+=============================================
+
+\title{Kuen-Bang Hou (Favonia)}
+\taxon{Person}
+\meta{external}{https://www.favonia.org/}
+\meta{institution}{University of Minnesota}
+\meta{position}{Assistant Professor}
+\meta{phd-advisor}{robertharper}
+\meta{orcid}{0000-0002-2310-3673}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (paren_group
+        (text))))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (head_node_or_import
+    (brace_group
+      (text))))

@@ -1,0 +1,90 @@
+==================================
+forester-notes.org/trees/VNQB.tree
+==================================
+
+\date{2026-02-12T14:02:11Z}
+\title{Forester 6.0}
+\author{kentookura}
+\taxon{Release}
+
+\p{We thank [Tarides](https://tarides.com) and the [OCaml Software Foundation](https://ocaml-sf.org/) for their financial support enabling this release.}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text))
+      (paren_group
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text))))

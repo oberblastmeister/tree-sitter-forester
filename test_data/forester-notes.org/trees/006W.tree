@@ -1,0 +1,12 @@
+\title{Installing the [Forester](index) software}
+\author{jonmsterling}
+\date{2023-08-13}
+\import{base-macros}
+
+\p{Once you have met the [system requirements](006S), installing [Forester](index) requires only a single shell command:}
+
+\pre{\startverb
+opam install forester
+\stopverb}
+
+\p{To verify that [Forester](index) is installed, please run \code{forester --version} in your shell.}

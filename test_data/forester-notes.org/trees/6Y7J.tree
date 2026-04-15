@@ -1,0 +1,20 @@
+\title{[Helix](https://helix-editor.com/) configuration}
+\author{kentookura}
+\contributor{jonmsterling}
+
+\p{You must add the following to \code{languages.toml} in your Helix configuration directory, following [the documentation](https://docs.helix-editor.com/languages.html).}
+
+\pre{
+  \startverb
+[language-server.forester-lsp]
+command = "forester"
+args = ["lsp"]
+
+[[language]]
+name = "forester"
+scope = "source.forester"
+file-types = ["tree"]
+comment-tokens = "%"
+language-servers = [ "forester-lsp" ]
+  \stopverb
+}

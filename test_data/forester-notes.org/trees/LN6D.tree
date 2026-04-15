@@ -1,0 +1,18 @@
+\title{[Neovim](https://neovim.io) configuration}
+
+\p{Since [Neovim version 0.11](https://github.com/neovim/neovim/releases/tag/v0.11.0), you can configure language servers by simply adding the following snippet to your configuration:}
+
+\pre\verb<<|
+vim.filetype.add({ extension = { tree = "forester" } })
+
+vim.lsp.config["forester-lsp"] = {
+  cmd = { "forester", "lsp"},
+  filetypes = { "forester" },
+}
+
+vim.lsp.enable("forester-lsp")
+<<
+
+\p{For a more complete configuration that includes keybinds to various features, you can use [this template](https://github.com/kentookura/forester-nvim-config/) as a starting point.}
+
+\p{If you are not yet using version 0.11, please refer to the [documentation of nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/CONTRIBUTING.md)}

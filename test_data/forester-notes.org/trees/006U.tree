@@ -1,0 +1,6 @@
+\title{A working OCaml 5 installation}
+\taxon{Requirement}
+\date{2023-08-13}
+\author{jonmsterling}
+
+\p{[Forester](index) is written in the [OCaml](https://www.ocaml.org/) programming language, and makes use of the latest features of OCaml 5. Most users should install [Forester](index) through OCaml's [opam](https://opam.ocaml.org/) package manager; instructions to install opam and OCaml simultaneously can be found [here](https://opam.ocaml.org/).}

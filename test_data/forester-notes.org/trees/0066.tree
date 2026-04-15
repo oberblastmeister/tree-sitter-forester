@@ -1,0 +1,9 @@
+\title{Queries}
+\parent{005V}
+\taxon{Feature}
+\author{jonmsterling}
+\date{2023-07-20}
+
+\p{This release adds support for generating subsections from transclusions obtained by a query the forest; this can be used to produce topical bibliographies.}
+
+\transclude{006A}

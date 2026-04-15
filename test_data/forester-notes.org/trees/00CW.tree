@@ -1,0 +1,19 @@
+\title{Forester 3.0}
+\date{2023-11-03}
+\author{jonmsterling}
+\contributor{kentookura}
+\contributor{dannypsnl}
+\contributor{owenlynch}
+\contributor{favonia}
+\taxon{Release}
+
+\p{This is a major breaking release; some surgery may be required on existing [forests](tfmt-000R). Thanks to Favonia, [[kentookura]], [[dannypsnl]], and [[owenlynch]] for their contributions to this release. Thanks also to Adrien Guatto for bug reports.}
+
+\transclude{00CX}
+\transclude{00EY}
+\transclude{00F0}
+\transclude{00FI}
+\transclude{00G7}
+\transclude{00GG}
+\transclude{00GL}
+\transclude{00CY}

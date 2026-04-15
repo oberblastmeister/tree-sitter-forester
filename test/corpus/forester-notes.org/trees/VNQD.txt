@@ -1,0 +1,16 @@
+==================================
+forester-notes.org/trees/VNQD.tree
+==================================
+
+\date{2026-02-12T14:18:26Z}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text))))

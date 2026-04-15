@@ -1,0 +1,52 @@
+\title{Towards [Forester 5.0](011P): a design for global identity}
+\date{2025-03-08T12:17:14Z}
+\author{jonmsterling}
+
+\p{As we move closer to [Forester 5.0](011P), which [introduces](30FN) rudimentary federation capabilities, we must address new problems that did not arise in the days when no two [forests](tfmt-000R) interacted or linked to each other. The most immediate issue is that trees describing entities with “global” identity (including actual people as well as bibliographic references) will naturally be duplicated across many forests. For example, this happens when one person authors trees in multiple forests, and it happens even more often with bibliographic entries (both for the entries themselves and their author attributions). It is very important to handle this problem properly \em{now} in a way that (1) minimises friction and (2) enables us to quietly evolve toward [more Web-centric approaches to identity as they emerge](klepmann-et-al-atproto-2024).}
+
+
+\p{Below, I survey some existing approaches to identity that we would hope to be compatible with at some level. If you want to skip to my concrete proposal, see \ref{OYOR}.}
+
+\transclude{OYOL}
+
+\subtree[OYOQ]{
+  \title{Analysis of global identity in Forester}
+  \p{Although Forester aims to become a better citizen of the Web and integrate with emerging protocols, it is a non-negotiable design constraint that Forester still remain usable by people who don’t control a domain  name, cannot run software on their web host, cannot set DNS records, and could not care less what a [DID](OYON) is. I also have a feeling that there will not be a single protocol that fits all use cases; what I am noticing, however, is that there are commonalities to all the protocols, and that we ought to be informed by these commonalities. For example, in every case an identity is resolved from a URI of some kind—for example, DIDs and DOIs and ORCIDs all have canonical URIs.}
+
+  \p{Therefore, it strikes me that Forester’s approach to global identity must rest on the axiom that an identity is nothing more or less than a URI; we can place no constraints whatsoever on what form this URI takes, and we should also remain flexible as to compatibility with future replacements of URIs (whether in the form of IRIs, or the [URL non-“standard”](011R), etc.).}
+
+  \p{If we start from that point of view, there some problems to address:}
+
+  \ol{
+    \li{Even if an identity is not canonically addressed by a tree in a forest, an identity still often needs to \em{have} a tree in the forest. One wants to store biographical and bibliographic information, and maybe even personal notes, etc., and at the very least it is very important to be able to browse backlinks on a biographical page even if the page itself has no content of its own.}
+    \li{Not only must we be able to attach a tree to an identity: we must be able to attach \em{many} trees to an identity. This is a requirement of federation.}
+  }
+}
+
+\subtree[OYOR]{
+  \title{A plan for global identity in Forester}
+
+  \p{Building on my [analysis](OYOQ), I propose that Forester allow any tree to declare that it “describes” a given global identity in the form of a URI. At a first cut this can be done via datalog (but we would probably hide this behind something):}
+
+  \pre\verb<<|
+\execute\datalog{
+  -: {\rel/describes \current-tree @{https://orcid.org/0000-0002-0585-5564}}
+}
+  <<
+
+  \p{Now it remains to explain how we shall surface the fact that a given entity is described by some tree.}
+  
+  \ol{
+    \li{For any identity in this relation, we should automatically create a “disambiguation page” that transcludes all the attached trees.}
+    \li{When a hyperlink points to a URI that lies in this relation, it should be directed to the disambiguation page.}
+  }
+
+  \p{There are further implications for such a feature—for instance, in the future we might automatically populate bibliographic information, etc. (But we have to be careful due to the near-universal unusably low quality of bibliographic databases keyed by DOIs, etc.)}
+
+  \p{We will need to provide guidance as to how identities should be assigned to (e.g.) people who don’t control an online identity, etc. The rule of thumb should be that we always defer to the preferences of the described person, and to the version of record in the case of an artefact. When there is no canonical choice, users of Forester should do what they like, but they should be willing to update their references in the future should a canonical global entity emerge.}
+}
+
+\subtree[OYOS]{
+  \title{Request for comment}
+  \p{I am hoping to hear other people’s thoughts on this proposal, including any constructive criticisms or suggestions for how we might go about implementing it. You can write to me or the [mailing list](mailto:~jonsterling/forester-discuss@lists.sr.ht) with your feedback.}
+}

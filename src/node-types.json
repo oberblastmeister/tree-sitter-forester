@@ -1,124 +1,992 @@
 [
   {
+    "type": "head_node",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "alloc",
+        "named": true
+      },
+      {
+        "type": "brace_group",
+        "named": true
+      },
+      {
+        "type": "call",
+        "named": true
+      },
+      {
+        "type": "datalog",
+        "named": true
+      },
+      {
+        "type": "default_put",
+        "named": true
+      },
+      {
+        "type": "definition",
+        "named": true
+      },
+      {
+        "type": "display_math",
+        "named": true
+      },
+      {
+        "type": "export_statement",
+        "named": true
+      },
+      {
+        "type": "function",
+        "named": true
+      },
+      {
+        "type": "get",
+        "named": true
+      },
+      {
+        "type": "hash_identifier",
+        "named": true
+      },
+      {
+        "type": "identifier",
+        "named": true
+      },
+      {
+        "type": "inline_math",
+        "named": true
+      },
+      {
+        "type": "let_binding",
+        "named": true
+      },
+      {
+        "type": "namespace",
+        "named": true
+      },
+      {
+        "type": "object",
+        "named": true
+      },
+      {
+        "type": "open",
+        "named": true
+      },
+      {
+        "type": "paren_group",
+        "named": true
+      },
+      {
+        "type": "patch",
+        "named": true
+      },
+      {
+        "type": "put",
+        "named": true
+      },
+      {
+        "type": "scope",
+        "named": true
+      },
+      {
+        "type": "square_group",
+        "named": true
+      },
+      {
+        "type": "subtree",
+        "named": true
+      },
+      {
+        "type": "verbatim",
+        "named": true
+      },
+      {
+        "type": "xml_identifier",
+        "named": true
+      },
+      {
+        "type": "xmlns_declaration",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "head_node1",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "at_sign",
+        "named": true
+      },
+      {
+        "type": "dx_entailed",
+        "named": true
+      },
+      {
+        "type": "dx_variable",
+        "named": true
+      },
+      {
+        "type": "hash",
+        "named": true
+      },
+      {
+        "type": "head_node",
+        "named": true
+      },
+      {
+        "type": "tick",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "textual_node",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "head_node1",
+        "named": true
+      },
+      {
+        "type": "text",
+        "named": true
+      },
+      {
+        "type": "whitespace",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "alloc",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "alloc_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "argument",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "brace_group",
+          "named": true
+        },
+        {
+          "type": "verbatim",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "bare_binding",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "binding",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "bare_binding",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "brace_group",
     "named": true,
-    "fields": {},
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "textual_node",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "call",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "text_argument",
+            "named": true
+          }
+        ]
+      },
+      "callee": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "head_node1",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
         {
-          "type": "brace_group",
-          "named": true
-        },
-        {
-          "type": "bracket_group",
-          "named": true
-        },
-        {
-          "type": "double_quoted",
-          "named": true
-        },
-        {
-          "type": "escaped_char",
-          "named": true
-        },
-        {
-          "type": "newline",
-          "named": true
-        },
-        {
-          "type": "paren_group",
-          "named": true
-        },
-        {
-          "type": "single_quoted",
-          "named": true
-        },
-        {
-          "type": "text",
+          "type": "call_keyword",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "bracket_group",
+    "type": "command_path",
     "named": true,
-    "fields": {},
+    "fields": {
+      "head": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path_head",
+            "named": true
+          }
+        ]
+      },
+      "segment": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "path_segment",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "datalog",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "dx_sequent_node",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
         {
-          "type": "brace_group",
+          "type": "datalog_keyword",
           "named": true
         },
         {
-          "type": "bracket_group",
-          "named": true
-        },
-        {
-          "type": "double_quoted",
-          "named": true
-        },
-        {
-          "type": "escaped_char",
-          "named": true
-        },
-        {
-          "type": "newline",
-          "named": true
-        },
-        {
-          "type": "paren_group",
-          "named": true
-        },
-        {
-          "type": "single_quoted",
-          "named": true
-        },
-        {
-          "type": "text",
+          "type": "whitespace",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "double_quoted",
+    "type": "datalog_premise",
     "named": true,
-    "fields": {},
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "dx_prop",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "default_put",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "default_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "definition",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      },
+      "bindings": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "binding",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "def_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "display_math",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "textual_node",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "dx_prop",
+    "named": true,
+    "fields": {
+      "relation": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "dx_rel",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
       "types": [
         {
-          "type": "brace_group",
+          "type": "dx_term",
           "named": true
         },
         {
-          "type": "bracket_group",
+          "type": "whitespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dx_rel",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "command_path",
           "named": true
         },
         {
-          "type": "escaped_char",
+          "type": "tick",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dx_sequent_node",
+    "named": true,
+    "fields": {
+      "goal": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "dx_prop",
+            "named": true
+          }
+        ]
+      },
+      "negative": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "datalog_premise",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "positive": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "datalog_premise",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "query": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "dx_variable",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "dx_entailed",
           "named": true
         },
         {
-          "type": "newline",
+          "type": "hash",
           "named": true
         },
         {
-          "type": "paren_group",
+          "type": "whitespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dx_term",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "dx_term_node",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dx_term_node",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "at_sign",
           "named": true
         },
         {
-          "type": "single_quoted",
+          "type": "dx_variable",
           "named": true
         },
         {
-          "type": "text",
+          "type": "tick",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "export_statement",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "text_argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "export_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      },
+      "bindings": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "binding",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "fun_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "get",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "get_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "head_node_or_import",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "head_node",
+          "named": true
+        },
+        {
+          "type": "import_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "identifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "command_path",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "import_statement",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "text_argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "import_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "inline_math",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "textual_node",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "let_binding",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      },
+      "bindings": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "binding",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "let_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "method_decl",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "whitespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "namespace",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "head_node1",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "namespace_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object",
+    "named": true,
+    "fields": {
+      "methods": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "method_decl",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "self": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "bare_binding",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "object_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "open",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "open_keyword",
           "named": true
         }
       ]
@@ -127,80 +995,140 @@
   {
     "type": "paren_group",
     "named": true,
-    "fields": {},
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "textual_node",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "patch",
+    "named": true,
+    "fields": {
+      "methods": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "method_decl",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "object": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "head_node1",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "self": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "bare_binding",
+            "named": true
+          }
+        ]
+      },
+      "super": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "bare_binding",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
         {
-          "type": "brace_group",
-          "named": true
-        },
-        {
-          "type": "bracket_group",
-          "named": true
-        },
-        {
-          "type": "double_quoted",
-          "named": true
-        },
-        {
-          "type": "escaped_char",
-          "named": true
-        },
-        {
-          "type": "newline",
-          "named": true
-        },
-        {
-          "type": "paren_group",
-          "named": true
-        },
-        {
-          "type": "single_quoted",
-          "named": true
-        },
-        {
-          "type": "text",
+          "type": "patch_keyword",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "single_quoted",
+    "type": "put",
     "named": true,
-    "fields": {},
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_path",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
         {
-          "type": "brace_group",
+          "type": "put_keyword",
           "named": true
-        },
+        }
+      ]
+    }
+  },
+  {
+    "type": "scope",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
         {
-          "type": "bracket_group",
-          "named": true
-        },
-        {
-          "type": "double_quoted",
-          "named": true
-        },
-        {
-          "type": "escaped_char",
-          "named": true
-        },
-        {
-          "type": "newline",
-          "named": true
-        },
-        {
-          "type": "paren_group",
-          "named": true
-        },
-        {
-          "type": "text",
+          "type": "scope_keyword",
           "named": true
         }
       ]
@@ -216,46 +1144,143 @@
       "required": false,
       "types": [
         {
-          "type": "brace_group",
+          "type": "head_node_or_import",
           "named": true
         },
         {
-          "type": "bracket_group",
-          "named": true
-        },
-        {
-          "type": "double_quoted",
-          "named": true
-        },
-        {
-          "type": "escaped_char",
-          "named": true
-        },
-        {
-          "type": "newline",
-          "named": true
-        },
-        {
-          "type": "paren_group",
-          "named": true
-        },
-        {
-          "type": "single_quoted",
-          "named": true
-        },
-        {
-          "type": "text",
+          "type": "whitespace",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "\"",
+    "type": "square_group",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "textual_node",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "subtree",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "head_node",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "subtree_label",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "subtree_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "subtree_label",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "text",
+          "named": true
+        },
+        {
+          "type": "whitespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text_argument",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          },
+          {
+            "type": "whitespace",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "xmlns_declaration",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "text_argument",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "xmlns_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "##{",
     "named": false
   },
   {
-    "type": "'",
+    "type": "#{",
     "named": false
   },
   {
@@ -267,6 +1292,10 @@
     "named": false
   },
   {
+    "type": "/",
+    "named": false
+  },
+  {
     "type": "[",
     "named": false
   },
@@ -275,15 +1304,128 @@
     "named": false
   },
   {
-    "type": "escaped_char",
+    "type": "alloc_keyword",
     "named": true
   },
   {
-    "type": "newline",
+    "type": "at_sign",
+    "named": true
+  },
+  {
+    "type": "call_keyword",
+    "named": true
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "datalog_keyword",
+    "named": true
+  },
+  {
+    "type": "def_keyword",
+    "named": true
+  },
+  {
+    "type": "default_keyword",
+    "named": true
+  },
+  {
+    "type": "dx_entailed",
+    "named": true
+  },
+  {
+    "type": "dx_variable",
+    "named": true
+  },
+  {
+    "type": "export_keyword",
+    "named": true
+  },
+  {
+    "type": "fun_keyword",
+    "named": true
+  },
+  {
+    "type": "get_keyword",
+    "named": true
+  },
+  {
+    "type": "hash",
+    "named": true
+  },
+  {
+    "type": "hash_identifier",
+    "named": true
+  },
+  {
+    "type": "import_keyword",
+    "named": true
+  },
+  {
+    "type": "let_keyword",
+    "named": true
+  },
+  {
+    "type": "namespace_keyword",
+    "named": true
+  },
+  {
+    "type": "object_keyword",
+    "named": true
+  },
+  {
+    "type": "open_keyword",
+    "named": true
+  },
+  {
+    "type": "patch_keyword",
+    "named": true
+  },
+  {
+    "type": "path_head",
+    "named": true
+  },
+  {
+    "type": "path_segment",
+    "named": true
+  },
+  {
+    "type": "put_keyword",
+    "named": true
+  },
+  {
+    "type": "scope_keyword",
+    "named": true
+  },
+  {
+    "type": "subtree_keyword",
     "named": true
   },
   {
     "type": "text",
+    "named": true
+  },
+  {
+    "type": "tick",
+    "named": true
+  },
+  {
+    "type": "verbatim",
+    "named": true
+  },
+  {
+    "type": "whitespace",
+    "named": true
+  },
+  {
+    "type": "xml_identifier",
+    "named": true
+  },
+  {
+    "type": "xmlns_name",
     "named": true
   },
   {

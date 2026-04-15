@@ -1,0 +1,183 @@
+==================================
+forester-notes.org/trees/LN6D.tree
+==================================
+
+\title{[Neovim](https://neovim.io) configuration}
+
+\p{Since [Neovim version 0.11](https://github.com/neovim/neovim/releases/tag/v0.11.0), you can configure language servers by simply adding the following snippet to your configuration:}
+
+\pre\verb<<|
+vim.filetype.add({ extension = { tree = "forester" } })
+
+vim.lsp.config["forester-lsp"] = {
+  cmd = { "forester", "lsp"},
+  filetypes = { "forester" },
+}
+
+vim.lsp.enable("forester-lsp")
+<<
+
+\p{For a more complete configuration that includes keybinds to various features, you can use [this template](https://github.com/kentookura/forester-nvim-config/) as a starting point.}
+
+\p{If you are not yet using version 0.11, please refer to the [documentation of nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/CONTRIBUTING.md)}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (square_group
+        (text))
+      (paren_group
+        (text))
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text))
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (verbatim))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text)))))

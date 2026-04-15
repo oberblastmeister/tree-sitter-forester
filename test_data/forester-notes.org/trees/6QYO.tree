@@ -1,0 +1,99 @@
+\import{0052}
+\date{2026-02-19T22:24:49Z}
+\title{Devlog 2026-W08}
+\author{kentookura}
+
+\subtree[L3OL]{
+  \title{A setup for proper documentation}
+
+  \p{Last week I wrote about [shipping a default theme with forester](EQ74) using [dune's install mechanism](https://dune.readthedocs.io/en/stable/reference/dune/install.html). I realized that I could use this to bring a great offline documentation experience to forester. Achieving this ended being a simple exercise in some basic dune features.}
+
+  \subtree[JODH]{
+    \title{Building the documentation}
+
+    \p{I wrote some code that builds a \forest and produces a JSON blob using the [JSON syndication feature](30FN). Here is the relevant part:}
+
+    \pre{\startverb
+let syndication =
+  let blob_uri = URI.of_string_exn "http://forester-docs/index" in
+  let query = Datalog_expr.{ ... } in
+  Types.{blob_uri; query}
+  in
+Forester.outputs_for_json_blob_syndication ~forest syndication
+    \stopverb}
+
+  }
+
+  \subtree[KVLS]{
+    \title{Installing the documentation using dune}
+
+    \p{Below is an abbreviated version of the \code{dune} file.}
+        \pre{\startverb(executable
+ (public_name forester-docs)
+ (name forester_docs)
+ (libraries
+  ...))
+
+(rule
+ (targets
+  (dir output))
+ (deps
+  ./forester_docs.exe
+  (source_tree trees))
+ (action
+  (run ./forester_docs.exe)))
+
+(install
+ (section
+  (site
+   (forester docs)))
+ (dirs
+  (output as forest)))
+        \stopverb
+    }
+    \p{ The \code{rule} stanza tells dune to run the \code{forester_docs} executable, which builds the documentation. The \code{deps} stanza tells dune that this depends on the files contained in the \code{trees} directory. The result is this file: \code{_build/default/bin/docs/output/docs.json}.
+    }
+
+    \p{The \code{install} stanza tells dune to copy the resulting file to the installation directory, which in this case is something like \code{$OPAM_DIR/man/docs/forest}.}
+  }
+
+  \subtree[UNAU]{
+    \title{Delivering to the user}
+    \p{Now that the documentation is installed on the user's system, we will use [dune sites](https://dune.readthedocs.io/en/stable/sites.html) to implant the documentation into the users forest in \code{dev} mode.}
+\pre{\startverb
+let config =
+  if dev then
+    let doc_json_blob =
+      List.hd Theme_site.Sites.docs ^"/forest/docs.json"
+    in
+    {
+      config with
+      foreign =
+        [
+          {
+            path = doc_json_blob;
+            route_locally = true;
+            include_in_manifest = true;
+          };
+        ];
+    }
+  else config
+\stopverb}
+    \p{\code{include_in_manifest = true} means that the documentation is searchable using the familiar \code{CTRL-k} keybinding. In \code{dev} mode we render a link to the docs in the header:
+\pre{\startverb
+let page_template =
+  html []
+    [
+    ...
+    conditional dev render_doc_button;
+    ...
+    ]
+\stopverb
+}
+    }
+  }
+  \subtree[9UD6]{
+    \title{Future steps}
+    \p{Besides actually writing the documentation, I'd like to find a good solution for documenting Forester's features directly in the source code. An initial idea was to write a preprocessor that allows me to annotate Forester's source code with Forester syntax. [Anil](anilmadhavapeddy) has kindly made me aware of [Jon Ludlam's](https://jon.recoil.org/index.html) [work on \code{odoc}](https://jon.recoil.org/blog/2026/01/weeknotes-2026-04-05.html#plugins). Having had a cursory look at [what is possible](https://jon.recoil.org/reference/odoc-dot-extension/index.html) makes me hopeful that we can come up with a system that easily allows us to keep the Forester's documentation up to date at all times.}
+  }
+}

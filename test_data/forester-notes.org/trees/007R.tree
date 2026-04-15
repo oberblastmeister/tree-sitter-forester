@@ -1,0 +1,11 @@
+\import{0052}
+\title{Deploying your \forest to a web host}
+\author{jonmsterling}
+\date{2023-08-16}
+
+\p{Now that you have [created your \forest](006X) and [added a few](007K) [\trees of your own](007H), it is time to upload it to your web host. Many users of \Forester will have university-supplied static web hosting, and others may prefer to use GitHub pages; deploying a \forest works the same way in either case.}
+
+\ol{
+  \li{First, make sure your \forest is built using [the earlier instructions](007D).}
+  \li{Then take the entire contents of your \code{output} directory and upload them to your preferred web host.}
+}

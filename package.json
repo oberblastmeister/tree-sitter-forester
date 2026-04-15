@@ -8,6 +8,10 @@
     "grammar.js",
     "src/**/*"
   ],
+  "scripts": {
+    "fuzz:long": "tree-sitter fuzz --iterations 250 --edits 5",
+    "fuzz:stress": "tree-sitter fuzz --iterations 1500 --edits 8"
+  },
   "devDependencies": {
     "tree-sitter-cli": "^0.25.10"
   }

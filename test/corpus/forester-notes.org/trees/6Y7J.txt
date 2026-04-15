@@ -1,0 +1,113 @@
+==================================
+forester-notes.org/trees/6Y7J.tree
+==================================
+
+\title{[Helix](https://helix-editor.com/) configuration}
+\author{kentookura}
+\contributor{jonmsterling}
+
+\p{You must add the following to \code{languages.toml} in your Helix configuration directory, following [the documentation](https://docs.helix-editor.com/languages.html).}
+
+\pre{
+  \startverb
+[language-server.forester-lsp]
+command = "forester"
+args = ["lsp"]
+
+[[language]]
+name = "forester"
+scope = "source.forester"
+file-types = ["tree"]
+comment-tokens = "%"
+language-servers = [ "forester-lsp" ]
+  \stopverb
+}
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (square_group
+        (text))
+      (paren_group
+        (text))
+      (whitespace)
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (identifier
+        (command_path
+          (path_head)))
+      (brace_group
+        (text))
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (text)
+      (whitespace)
+      (square_group
+        (text)
+        (whitespace)
+        (text))
+      (paren_group
+        (text))
+      (text)))
+  (whitespace)
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (whitespace)
+      (whitespace)
+      (verbatim)
+      (whitespace))))

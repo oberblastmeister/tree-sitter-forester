@@ -1,0 +1,20 @@
+\title{Introducing [\em{Forester}](index): a [tool for scientific thought](tfmt-0002)}
+\date{2023-05-14}
+\author{jonmsterling}
+
+
+\p{After spending two years exploring the [design of tools for scientific thought](tfmt-0001) that meet the unique needs of real, scalable scientific writing in hypertext, I have created a tool called \strong{[Forester](index)} which has the following benefits:}
+
+\ol{
+  \li{[Forester](index) is tag-based like [Gerby](gerby), and can therefore power large-scale generational projects like [Stacks](stacks-project) and [Kerodon](kerodon).}
+  \li{[Forester](index) produces static content that [can be uploaded to any web hosting service](007R) without needing to run or install any serverside software.}
+  \li{[Forester](index) is [easy to install](006W) on your own machine.}
+  \li{To prevent bitrot, [Forester](index) is a single tool rather than a composition of several tools.}
+  \li{[Forester](index) satisfies \em{all} the [requirements of serious scientific writing](tfmt-000E), including sophisticated notational macros, typesetting of diagrams, etc.}
+}
+
+\p{[Forester](index) combines [associative and hierarchical](tfmt-0005) networks of [evergreen notes](tfmt-0003) (called “trees”) into hypertext sites called “forests”.}
+
+\transclude{tfmt-000R}
+
+\p{Trees correspond roughly to what are referred to as “tags” in the [Stacks Project](stacks-project).}

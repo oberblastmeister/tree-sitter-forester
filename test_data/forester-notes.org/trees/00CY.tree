@@ -1,0 +1,9 @@
+\title{Breaking changes}
+\parent{00CW}
+\author{jonmsterling}
+\date{2023-11-03}
+
+\p{[[00CW]] introduces a number of breaking changes to the source language in order to facilitate maintainability, diagnostic support, and extensibility of both the Forester tool and your individual [forests](tfmt-000R).}
+
+\transclude{00CZ}
+\transclude{00D0}

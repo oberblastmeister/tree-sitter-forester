@@ -1,0 +1,19 @@
+\title{Forester 2.5}
+\author{jonmsterling}
+\date{2023-09-27}
+\taxon{Release}
+
+\p{Thanks to [[dannypsnl]] and Vikraman Choudhury for their suggestions and bug reports on the [mailing list](https://lists.sr.ht/~jonsterling/forester-discuss).}
+
+\subtree[UM95]{
+  \title{New \code{\startverb\iftex\stopverb} command}
+  \p{A new \code{\startverb\iftex\stopverb} command has been added, following a suggestion of Vikraman Choudhury; this can be used to control the behavior of macros, depending on whether they are being rendered by #{\LaTeX} or by the browser. For example, \code{\startverb\iftex{foo}{bar}\stopverb} will become \code{foo} when passed to the #{\LaTeX} tool, but will be reated as \code{bar} when rendering for the browser.}
+}
+\subtree[UMS4]{
+  \title{Overriding taxa}
+  \p{A new [fluid binding](005O) \code{\startverb\transclude/taxon\stopverb} has been added to the [transclusion overrides](0067), which can be used to locally change the taxon of a transcluded tree. Thanks to [[dannypsnl]] for implementing this.}
+}
+\subtree[NRTU]{
+  \title{Theme and asset directories}
+  \p{In order to support more modular development of [forests](tfmt-000V), a new \code{theme} directory is expected to contain all the XSL, CSS, font, etc. assets that pertain to the \em{presentation} of your [forest](tfmt-000V); the \code{assets} directory is meant to store things like images, PDFs, etc. that pertain to the \em{content} of your [forest](tfmt-000V). The simplest way to take advantage of this new feature is to bind your \code{theme} directory to a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) pointing to the [forester-base-theme](https://git.sr.ht/~jonsterling/forester-base-theme) repository. Your existing [forest](tfmt-000V) will still work fine for now even if you do not migrate to the new directory structure. I’m grateful to [[armaëlguéneau]] for conversations that motivated me to make this change.}
+}

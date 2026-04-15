@@ -1,0 +1,20 @@
+\date{2025-03-28T15:50:12Z}
+\title{The [Forester](index) language server}
+\author{kentookura}
+
+\p{Forester provides an implementation of the Language Server Protocol (LSP). Developers of editor plugins can consult \code{forester lsp --help}.}
+
+
+\transclude{24B1}
+\transclude{QLG4}
+
+\subtree{
+  \title{Known issues}
+  \ul{
+    \li{While the language server does not yet support semantic syntax highlighting, you may try to use [\code{tree-sitter-forester}](https://github.com/kentookura/tree-sitter-forester), although it is currently not officially supported}
+    \li{Neovim does not handle WorkspaceEdit notifications. This means that after creating a new tree via a code action, the language server will become out of sync.}
+    \li{[VSCode issue](https://github.com/RedPRL/asai/issues/192)}
+    \li{Inlay hints do not properly refresh upon changes. Toggling the feature on and off seems to resolve this in Neovim}
+    \li{The server will not be aware of any trees or assets added in file system after startup.}
+  }
+}
