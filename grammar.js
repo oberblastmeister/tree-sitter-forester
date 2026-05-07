@@ -2,7 +2,7 @@ const SIMPLE_NAME = /[A-Za-z0-9-]+/;
 const XML_BASE_IDENT = /[A-Za-z][A-Za-z0-9_-]*/;
 
 function keyword(name) {
-  return token(prec(2, `\\${name}`));
+  return token(prec(1, `\\${name}`));
 }
 
 function pathStart() {

@@ -1,0 +1,18 @@
+==================================
+Custom macro prefixed by keyword
+==================================
+
+\definition{x}
+
+---
+
+(source_file
+  (whitespace)
+  (head_node_or_import
+    (identifier
+      (command_path
+        (path_head))))
+  (head_node_or_import
+    (brace_group
+      (text)))
+  (whitespace))
